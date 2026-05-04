@@ -46,5 +46,14 @@ Simply execute the batch file. It will automatically activate the conda environm
 - **MediaPipe**: Machine learning pipeline for hand landmark detection.
 - **NumPy & Math**: Spatial distance calculation and linear interpolation for speed mapping.
 
+## 🛠️ Engineering Practices (Enterprise-Grade)
+To demonstrate production-readiness, the codebase incorporates several software engineering best practices:
+- **Modular Architecture**: Separated configuration (`config.py`) and hardware communication (`robot_client.py`) from the core vision logic.
+- **Mock API Client**: Includes a `UnitreeGo2Client` class that formats and rate-limits JSON payloads for physical robot integration (e.g., via MQTT or REST).
+- **Type Hinting (PEP 484)**: Comprehensive type annotations across all methods for better IDE support and static analysis.
+- **Professional Logging**: Replaced standard `print()` statements with Python's `logging` module to track system initialization, hardware connection, and network payloads.
+- **Fault Tolerance**: Wrapped camera initialization and inference loops in robust `try-except-finally` blocks to ensure graceful degradation and resource cleanup.
+- **Performance Metrics**: Real-time FPS (Frames Per Second) calculation and monitoring directly on the HUD.
+
 ## 🤝 Application Scenario
 This demo serves as a prototype for human-robot interaction within the **Embodied AI** sector. It demonstrates how lightweight, edge-deployable vision models can be used to intuitively command robotic hardware without traditional controllers.
